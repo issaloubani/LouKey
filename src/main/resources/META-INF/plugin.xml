@@ -2,12 +2,20 @@
   <id>com.loubalab.loukey</id>
   <name>LouKey</name>
   <version>0.2.0</version>
-  <vendor>Issa Loubani, LoubaLab</vendor>
+  <vendor url="https://loubalab.com">Issa Loubani</vendor>
   <description><![CDATA[
     <p>An offline password generator, typed up by Lou the cat. Open it from <b>Tools | LouKey</b>, or right-click any file.</p>
     <p><b>Quick Generate</b> lets Lou type a password right at the caret.</p>
     <p>A LoubaLab experiment by Issa Loubani. LouKey never logs or sends passwords. Quick Generate types one into your file.</p>
   ]]></description>
+  <change-notes><![CDATA[
+    <p>First public release.</p>
+    <ul>
+      <li>Quick Generate: Lou types a password at the caret.</li>
+      <li>A popup to generate, reveal and copy a password without editing a file.</li>
+      <li>Settings for length, character groups and sound.</li>
+    </ul>
+  ]]></change-notes>
   <idea-version since-build="262"/>
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">

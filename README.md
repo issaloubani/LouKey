@@ -59,3 +59,7 @@ The script compiles, runs the tests and writes `build\LouKey-0.2.0.jar`. To try 
 - LouKey has no network or logging code. It saves only your length, character group and sound choices, never a password.
 - Quick Generate puts the password in your file as plain text, so the editor's undo history, autosave and Local History can keep it. Be careful not to commit a secret.
 - A copied password stays on the system clipboard until something replaces it. Windows clipboard history may keep it if you have that turned on.
+
+## License
+
+[MIT](LICENSE)
