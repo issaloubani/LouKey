@@ -23,7 +23,7 @@
       <action id="LouKey.Settings" class="com.loubalab.loukey.LouKeySettingsAction" text="Password Settings…"
               description="Choose the password length and character groups"/>
       <add-to-group group-id="ToolsMenu" anchor="last"/>
-      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="first"/>
       <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
     </group>
   </actions>
