@@ -14,15 +14,16 @@ import javax.swing.JPasswordField;
 
 /** Plain Swing on purpose: the IDE look and feel themes it, and it can be tested without the IDE. */
 final class LouKeyPanel extends JPanel {
-    final LouAnimation lou = new LouAnimation(3);
+    final LouAnimation lou;
     final JPasswordField password = new JPasswordField(24);
     final JCheckBox reveal = new JCheckBox("Reveal");
     final OptionsPanel options = new OptionsPanel(FlowLayout.CENTER);
     final JButton generate = new JButton("Generate");
     final JButton copy = new JButton("Copy");
 
-    LouKeyPanel(PasswordConfig config) {
+    LouKeyPanel(PasswordConfig config, boolean soundEnabled) {
         super(new BorderLayout(0, 8));
+        lou = new LouAnimation(3, soundEnabled);
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         password.setEditable(false);

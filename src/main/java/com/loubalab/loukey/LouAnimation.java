@@ -16,16 +16,22 @@ import javax.swing.Timer;
 final class LouAnimation extends JComponent {
     static final int FRAME_WIDTH = 96;
     static final int FRAME_HEIGHT = 64;
-    static final int[] DURATIONS = {720, 90, 100, 70, 60, 70, 60, 70, 60, 70, 60, 140, 85, 90, 210, 580, 720};
+    static final int[] DURATIONS = {720, 90, 100, 70, 60, 70, 60, 70, 60, 70, 60, 140, 85, 90, 210, 580, 200};
+
+    static final int TYPING_SOUND_FRAME = 3;
+    static final int FINISH_SOUND_FRAME = 12;
 
     private final int scale;
+    private final boolean soundEnabled;
     private final BufferedImage strip = loadStrip();
     private final Timer timer = new Timer(0, event -> advance());
     private int[] sequence = {0};
     private int position;
+    private LouSound sound;
 
-    LouAnimation(int scale) {
+    LouAnimation(int scale, boolean soundEnabled) {
         this.scale = scale;
+        this.soundEnabled = soundEnabled;
         setPreferredSize(new Dimension(FRAME_WIDTH * scale, FRAME_HEIGHT * scale));
         timer.setRepeats(false);
     }
@@ -55,6 +61,8 @@ final class LouAnimation extends JComponent {
     }
 
     void play(int length) {
+        stop();
+        if (soundEnabled) sound = new LouSound();
         sequence = sequence(length);
         show(0);
     }
@@ -65,6 +73,10 @@ final class LouAnimation extends JComponent {
 
     void stop() {
         timer.stop();
+        if (sound != null) {
+            sound.close();
+            sound = null;
+        }
     }
 
     private void advance() {
@@ -75,10 +87,13 @@ final class LouAnimation extends JComponent {
         position = newPosition;
         repaint();
         if (position < sequence.length - 1) {
-            timer.setInitialDelay(DURATIONS[sequence[position]]);
+            int frame = sequence[position];
+            if (sound != null && frame == TYPING_SOUND_FRAME) sound.play(LouSound.TYPING);
+            if (sound != null && frame == FINISH_SOUND_FRAME) sound.play(LouSound.FINISH);
+            timer.setInitialDelay(DURATIONS[frame]);
             timer.restart();
         } else {
-            timer.stop();
+            stop();
         }
     }
 

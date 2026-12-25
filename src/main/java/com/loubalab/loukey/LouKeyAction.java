@@ -9,7 +9,7 @@ import com.intellij.openapi.util.Disposer;
 public final class LouKeyAction extends DumbAwareAction {
     @Override
     public void actionPerformed(AnActionEvent event) {
-        LouKeyPanel panel = new LouKeyPanel(PasswordConfig.load());
+        LouKeyPanel panel = new LouKeyPanel(PasswordConfig.load(), LouKeyConfigurable.soundEnabled());
         JBPopup popup = JBPopupFactory.getInstance()
                 .createComponentPopupBuilder(panel, panel.generate)
                 .setTitle("LouKey")

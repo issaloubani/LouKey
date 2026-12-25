@@ -27,7 +27,7 @@ final class MagicOverlay extends JComponent {
     private final Editor editor;
     private final RangeMarker text;
     private final int length;
-    private final LouAnimation lou = new LouAnimation(2);
+    private final LouAnimation lou = new LouAnimation(2, LouKeyConfigurable.soundEnabled());
     /** Decoration only. It never touches the password. */
     private final Random random = new Random();
     private final long startedAt = System.nanoTime();

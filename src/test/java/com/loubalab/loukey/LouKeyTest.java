@@ -7,12 +7,13 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public final class LouKeyTest {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         everyGroupCombinationIsCoveredAndPure();
         invalidInputIsRejected();
         samplingIsUniform();
         savedConfigIsValidated();
         animationMatchesStrip();
+        soundsMatchAnimation();
         panelMasksRevealsAndClears();
         System.out.println("All LouKey tests passed");
     }
@@ -81,8 +82,30 @@ public final class LouKeyTest {
         check(LouAnimation.typedFraction(128, 60_000) == 1, "typing never ends");
     }
 
+    private static void soundsMatchAnimation() throws Exception {
+        int typingLoop = Arrays.stream(LouAnimation.DURATIONS, 3, 11).sum();
+        check(millis(LouSound.TYPING) == typingLoop, "typing sound does not fit one typing loop");
+        check(millis(LouSound.FINISH) <= Arrays.stream(LouAnimation.DURATIONS, 12, 17).sum(), "finish sound is cut off");
+        try (var typing = LouSound.load(LouSound.TYPING); var finish = LouSound.load(LouSound.FINISH)) {
+            check(typing.getFormat().matches(finish.getFormat()), "sounds need the same format");
+        }
+        for (int length : new int[] {8, 32, 33, 128}) {
+            int[] frames = LouAnimation.sequence(length);
+            check(Arrays.stream(frames).filter(f -> f == LouAnimation.TYPING_SOUND_FRAME).count() == (length + 31) / 32,
+                    "typing sound must start once per loop");
+            check(Arrays.stream(frames).filter(f -> f == LouAnimation.FINISH_SOUND_FRAME).count() == 1,
+                    "finish sound must play once");
+        }
+    }
+
+    private static long millis(String resource) throws Exception {
+        try (var sound = LouSound.load(resource)) {
+            return Math.round(sound.getFrameLength() * 1000 / sound.getFormat().getFrameRate());
+        }
+    }
+
     private static void panelMasksRevealsAndClears() {
-        LouKeyPanel panel = new LouKeyPanel(PasswordConfig.DEFAULT);
+        LouKeyPanel panel = new LouKeyPanel(PasswordConfig.DEFAULT, false);
         check(!panel.copy.isEnabled(), "copy enabled before generating");
         panel.generate.doClick();
         check(panel.password.getPassword().length == 24, "default length");
