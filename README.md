@@ -2,6 +2,27 @@
 
 What if a cat typed your passwords? LouKey is an offline password generator for IntelliJ IDEA. A LoubaLab experiment by Issa Loubani.
 
+<p align="center">
+  <a href="docs/media/loukey.mp4"><img src="docs/media/demo.gif" width="544" alt="Lou wakes up and types a masked 24-character password, then works three times as hard for 96 characters."></a>
+</p>
+
+<p align="center">
+  <a href="docs/media/loukey.mp4"><strong>Hear Lou type · 7-second MP4 with 8-bit sound</strong></a>
+</p>
+
+<details>
+<summary>Compare the dark and light themes</summary>
+
+| 24 characters · Typing | 96 characters · Finished |
+| --- | --- |
+| ![Lou at the keyboard in the dark popup](docs/media/typing.png) | ![Lou celebrating in the light popup](docs/media/finished.png) |
+
+These previews use LouKey’s Swing controls. The exact styling depends on your IDE theme.
+
+</details>
+
+## Using LouKey
+
 Right-click in the editor or on a file in the Project view and open the **LouKey** menu. It is also under **Tools**.
 
 - **Quick Generate** makes Lou appear at the caret and type a password into the file. A right-click puts the caret at the mouse. One undo removes the text. It appears only when an editor is active.
