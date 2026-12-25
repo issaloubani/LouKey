@@ -17,7 +17,7 @@ import javax.swing.JRootPane;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
-/** Lou hovers over the caret while scrambled characters turn into the inserted text. Mouse events pass through. */
+/** Lou hovers over the end of the inserted text while scrambled characters turn into the inserted text. Mouse events pass through. */
 final class MagicOverlay extends JComponent {
     private static final int GAP = 4;
     private static final int SPARK_REACH = 14;
@@ -65,7 +65,7 @@ final class MagicOverlay extends JComponent {
             int lineHeight = editor.getLineHeight();
             int width = lou.getPreferredSize().width;
             int height = lou.getPreferredSize().height;
-            int x = Math.max(0, Math.min(first.x - width / 2, getWidth() - width));
+            int x = Math.max(0, Math.min(last.x - width / 2, getWidth() - width));
             int above = first.y - height - GAP;
             lou.setBounds(x, above >= 0 ? above : last.y + lineHeight + GAP, width, height);
             repaint(0, first.y - SPARK_REACH, getWidth(), last.y - first.y + lineHeight + 2 * SPARK_REACH);
