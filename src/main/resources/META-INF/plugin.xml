@@ -1,0 +1,30 @@
+<idea-plugin>
+  <id>com.loubalab.loukey</id>
+  <name>LouKey</name>
+  <version>0.2.0</version>
+  <vendor>Issa Loubani, LoubaLab</vendor>
+  <description><![CDATA[
+    <p>An offline password generator, typed up by Lou the cat. Open it from <b>Tools | LouKey</b>, or right-click any file.</p>
+    <p><b>Quick Generate</b> lets Lou type a password right at the caret.</p>
+    <p>A LoubaLab experiment by Issa Loubani. LouKey never logs or sends passwords. Quick Generate types one into your file.</p>
+  ]]></description>
+  <idea-version since-build="262"/>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationConfigurable parentId="tools" id="com.loubalab.loukey.settings" displayName="LouKey"
+                             instance="com.loubalab.loukey.LouKeyConfigurable"/>
+  </extensions>
+  <actions>
+    <group id="LouKey.Menu" popup="true" text="LouKey" icon="/louIcon.svg">
+      <action id="LouKey.QuickGenerate" class="com.loubalab.loukey.QuickGenerateAction" text="Quick Generate"
+              icon="/louIcon.svg" description="Lou types a password at the caret"/>
+      <action id="LouKey.Open" class="com.loubalab.loukey.LouKeyAction" text="Open LouKey…"
+              description="Generate a password with Lou"/>
+      <action id="LouKey.Settings" class="com.loubalab.loukey.LouKeySettingsAction" text="Password Settings…"
+              description="Choose the password length and character groups"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+      <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+    </group>
+  </actions>
+</idea-plugin>

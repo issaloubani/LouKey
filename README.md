@@ -1,0 +1,29 @@
+# LouKey
+
+What if a cat typed your passwords? LouKey is an offline password generator for IntelliJ IDEA. A LoubaLab experiment by Issa Loubani.
+
+Right-click in the editor or on a file in the Project view and open the **LouKey** menu. It is also under **Tools**.
+
+- **Quick Generate** makes Lou appear at the caret and type a password into the file. A right-click puts the caret at the mouse. One undo removes the text. It appears only when an editor is active.
+- **Open LouKey…** opens a small window where you can generate, reveal and copy a password without touching your file.
+- **Password Settings…** sets the length (8 to 128) and character groups for both.
+
+## Build and test
+
+You need Windows and IntelliJ IDEA 2026.2 or later. The script uses the IDE's own Java and libraries, and downloads nothing.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+If the IDE is not in `%LOCALAPPDATA%\Programs\IntelliJ IDEA`, add `-Idea "C:\path\to\IntelliJ IDEA"`.
+
+The script compiles, runs the tests and writes `build\LouKey-0.2.0.jar`. To try it, open **Settings | Plugins**, click the gear, choose **Install Plugin from Disk** and select the jar.
+
+## How it works
+
+- Java `SecureRandom.nextInt(bound)` picks each character without modulo bias. If a selected group is missing, the whole password is drawn again, so every valid password is equally likely.
+- Lou's animation receives only the password length. It has no part in the randomness.
+- LouKey has no network or logging code. It saves only your length and character group choices, never a password.
+- Quick Generate puts the password in your file as plain text, so the editor's undo history, autosave and Local History can keep it. Be careful not to commit a secret.
+- A copied password stays on the system clipboard until something replaces it. Windows clipboard history may keep it if you have that turned on.
